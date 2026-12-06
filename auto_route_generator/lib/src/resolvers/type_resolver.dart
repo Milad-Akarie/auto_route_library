@@ -5,7 +5,13 @@ import 'package:auto_route_generator/build_utils.dart';
 import 'package:auto_route_generator/src/models/resolved_type.dart';
 import 'package:path/path.dart' as p;
 
-const _unPreferredImports = {'dart:ui'};
+/// Imports that are only used when no other library exports the element,
+/// e.g. the new material_ui/cupertino_ui packages are preferred over flutter's.
+const _unPreferredImports = {
+  'dart:ui',
+  'package:flutter/material.dart',
+  'package:flutter/cupertino.dart',
+};
 
 /// A Helper class that resolves types
 class TypeResolver {

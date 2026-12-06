@@ -1,3 +1,8 @@
+## 10.7.0
+- **CHORE**: update analyzer constraints to >=14.0.0 <15.0.0
+- **CHORE**: update lean_builder dependency to ^1.2.3
+- **FEAT**: prefer material_ui and cupertino_ui imports over package:flutter/material.dart and package:flutter/cupertino.dart when resolving type imports
+
 ## 10.6.0
 - **CHORE**: update analyzer constraints to support versions >=10.0.0 <14.0.0
 - **CHORE**: update lean_builder dependency to ^1.2.0
