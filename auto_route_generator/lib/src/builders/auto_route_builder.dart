@@ -63,14 +63,22 @@ class AutoRouteBuilder extends CacheAwareBuilder<RoutesList> {
   int calculateUpdatableHash(CompilationUnit unit) {
     var calculatedHash = 0;
     for (final clazz in unit.declarations.where((e) => e.metadata.isNotEmpty)) {
-      for (final child in clazz.childEntities.whereType<ClassMember>()) {
+      // Since analyzer 14, class members sit inside a ClassBody node rather
+      // than being direct children of the declaration, so look one level
+      // deeper as well.
+      final members = clazz.childEntities
+          .expand(
+            (entity) => entity is AstNode ? [entity, ...entity.childEntities] : [entity],
+          )
+          .whereType<ClassMember>();
+      for (final child in members) {
         if (child is ConstructorDeclaration || child is FieldDeclaration) {
           calculatedHash = calculatedHash ^ child.toSource().hashCode;
         }
-        final routePageMeta = clazz.metadata.firstWhereOrNull((e) => e.name.name == annotationName);
-        if (routePageMeta != null) {
-          calculatedHash = calculatedHash ^ routePageMeta.toSource().hashCode;
-        }
+      }
+      final routePageMeta = clazz.metadata.firstWhereOrNull((e) => e.name.name == annotationName);
+      if (routePageMeta != null) {
+        calculatedHash = calculatedHash ^ routePageMeta.toSource().hashCode;
       }
     }
     return calculatedHash;
