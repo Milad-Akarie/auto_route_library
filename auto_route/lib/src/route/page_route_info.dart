@@ -99,9 +99,17 @@ class PageRouteInfo<T extends Object?> {
     if (mapNullOrEmpty(params)) {
       return template;
     }
-    var paramsRegex = RegExp(":(${params.keys.join('|')})");
+    // Match a full `:name` token so a parameter whose name is a prefix of
+    // another (e.g. `:id` and `:id2`, or `:category` and `:categoryId`) is not
+    // partially substituted. Tokens that are not present in [params] are left
+    // untouched, matching the previous key-restricted behavior.
+    final paramsRegex = RegExp(r':(\w+)');
     var path = template.replaceAllMapped(paramsRegex, (match) {
-      return params[match.group(1)]?.toString() ?? '';
+      final key = match.group(1);
+      if (params.containsKey(key)) {
+        return params[key]?.toString() ?? '';
+      }
+      return match.group(0)!;
     });
     return path;
   }

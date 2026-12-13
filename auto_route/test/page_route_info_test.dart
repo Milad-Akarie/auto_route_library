@@ -41,6 +41,36 @@ void main() {
     expect(instance.copyWith() == instance, true);
   });
 
+  group('PageRouteInfo.expandPath', () {
+    test('expands a single path-parameter', () {
+      expect(PageRouteInfo.expandPath('/products/:id', {'id': '5'}), '/products/5');
+    });
+
+    test('returns the template unchanged when params is empty', () {
+      expect(PageRouteInfo.expandPath('/products/:id', const {}), '/products/:id');
+    });
+
+    test('leaves unknown parameter tokens untouched', () {
+      expect(PageRouteInfo.expandPath('/x/:missing', {'id': '5'}), '/x/:missing');
+    });
+
+    test('expands a parameter whose name is a prefix of another parameter name', () {
+      // ':categoryId' must not be partially matched by the ':category' key.
+      expect(
+        PageRouteInfo.expandPath(
+          '/p/:category/:categoryId',
+          {'category': 'books', 'categoryId': '7'},
+        ),
+        '/p/books/7',
+      );
+    });
+
+    test('expands prefix-overlapping parameters regardless of map order', () {
+      expect(PageRouteInfo.expandPath('/users/:id2', {'id': '1', 'id2': '2'}), '/users/2');
+      expect(PageRouteInfo.expandPath('/u/:id/:id2', {'id': '1', 'id2': '2'}), '/u/1/2');
+    });
+  });
+
   test("Calling PageRouteInfo.flattened should return list of flattened children", () {
     expect(
         const PageRouteInfo(
