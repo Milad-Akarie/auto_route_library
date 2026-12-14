@@ -3,7 +3,9 @@ description: AutoRoute is a declarative routing solution, where everything neede
 version: 10.7.0
 homepage: https://github.com/Milad-Akarie/auto_route_library
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: ">=3.6.0 <4.0.0"
+
+resolution: workspace
 
 dependencies:
   build: ">=3.0.2 <5.0.0"

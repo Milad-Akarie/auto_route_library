@@ -86,7 +86,7 @@ class RouteData<R> {
     if (router.ignorePopCompleters || _popCompleter == null) {
       return SynchronousFuture(null);
     } else {
-      return _popCompleter!.future;
+      return _popCompleter.future;
     }
   }
 
@@ -225,8 +225,8 @@ class RouteData<R> {
       // if pop completers are ignored then we don't complete the pop completer
       return;
     }
-    if (_popCompleter != null && !_popCompleter!.isCompleted) {
-      _popCompleter?.complete(result);
+    if (_popCompleter != null && !_popCompleter.isCompleted) {
+      _popCompleter.complete(result);
     }
   }
 

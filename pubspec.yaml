@@ -2,7 +2,22 @@ name: melos_root
 publish_to: none
 
 environment:
-  sdk: ">=3.3.0 <4.0.0"
+  sdk: ^3.9.0
+
+workspace:
+  - auto_route
+  - auto_route_generator
+
 dev_dependencies:
-  melos: ^3.0.0
+  melos: ^8.11.0
   test: ^1.28.0
+
+melos:
+  scripts:
+    analyze:
+      exec: dart analyze .
+    version-ar:
+      exec: melos version
+
+# alias version-ar='melos version --no-dependent-constraints --scope=auto_route'
+# alias version-ar='melos publish --scope=auto_route'
