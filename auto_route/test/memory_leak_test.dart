@@ -14,8 +14,6 @@ import 'router_test_utils.dart';
 /// `addListener` assertions fail deterministically when an object was not
 /// disposed.
 void main() {
-  LeakTesting.enable();
-
   // Flutter's page transitions create `CurvedAnimation`s that outlive the
   // widget in tests; they are not created by auto_route.
   final leakSettings = LeakTesting.settings

@@ -2,6 +2,9 @@
 - **FIX:** Dispose the `PageController` created by `AutoTabView`, and dispose the route information
   provider, delegate, navigation history, active guard observer and reevaluate listenable created by
   `RootStackRouter.config()`, so disposing a router releases them.
+- **FIX:** Dispose the `PageController`s of `AutoTabsRouter.pageView`, the `CurvedAnimation` of
+  `AutoTabsRouter` and the `HeroController` of the declarative `AutoRouter`.
+- **CHORE:** Enable leak tracking for all tests through `flutter_test_config.dart`.
 
 ## 11.2.0
 - **CHORE:** Migrate to material_ui and cupertino_ui packages

@@ -15,6 +15,7 @@ void main() {
   setUp(() {
     router = SimpleRouter();
   });
+  tearDown(() => router.dispose());
 
   testWidgets('Simple observer test', (WidgetTester tester) async {
     final mockObserver = MockAutoRouterObserver();

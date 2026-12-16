@@ -12,6 +12,7 @@ void main() {
     observer = AutoRouteObserver();
     router = ObserverRouter();
   });
+  tearDown(() => router.dispose());
 
   Future<void> pumpRouter(WidgetTester tester) => pumpRouterApp(
         tester,

@@ -40,6 +40,10 @@ void main() {
     ])
       ..ignorePopCompleters = true;
   });
+  tearDown(() {
+    router.dispose();
+    reevaluationNotifier.dispose();
+  });
 
   testWidgets('Initial route should be ${FirstRoute.name}', (WidgetTester tester) async {
     await pumpRouterApp(tester, router);
@@ -98,6 +102,7 @@ void main() {
       ),
     ])
       ..ignorePopCompleters = true;
+    addTearDown(router.dispose);
     await pumpRouterApp(tester, router, reevaluationNotifier: reevaluationNotifier);
     verify(mockListener(captureAny, router)).called(1);
     reevaluationNotifier.value = true;
@@ -145,6 +150,7 @@ void main() {
       ),
     ])
       ..ignorePopCompleters = true;
+    addTearDown(router.dispose);
     await pumpRouterConfigApp(
         tester,
         router.config(
@@ -186,6 +192,7 @@ void main() {
         duration: Duration.zero,
       ),
     );
+    addTearDown(router.dispose);
     await pumpRouterApp(tester, router, reevaluationNotifier: reevaluationNotifier);
     expectTopPage(router, FirstRoute.name);
     router.push(const SecondRoute());

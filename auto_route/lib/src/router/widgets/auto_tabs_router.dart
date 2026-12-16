@@ -262,7 +262,7 @@ class _AutoTabsRouterIndexedStack extends AutoTabsRouter {
 class _AutoTabsRouterIndexedStackState extends AutoTabsRouterState<_AutoTabsRouterIndexedStack>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
-  late Animation<double> _animation;
+  late CurvedAnimation _animation;
   int _index = 0;
   late int _tabsHash;
   final _indexedStackKey = GlobalKey<_IndexedStackBuilderState>();
@@ -274,17 +274,16 @@ class _AutoTabsRouterIndexedStackState extends AutoTabsRouterState<_AutoTabsRout
       vsync: this,
       duration: widget.duration,
     );
-    _animation = Tween(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: widget.curve,
-      ),
+    _animation = CurvedAnimation(
+      parent: _animationController,
+      curve: widget.curve,
     );
     _tabsHash = const ListEquality().hash(widget.routes);
   }
 
   @override
   void dispose() {
+    _animation.dispose();
     _animationController.dispose();
     super.dispose();
   }
@@ -524,7 +523,8 @@ class _AutoTabsRouterPageView extends AutoTabsRouter {
 
 class _AutoTabsRouterPageViewState extends AutoTabsRouterState<_AutoTabsRouterPageView>
     with _RouteAwareTabsMixin<_AutoTabsRouterPageView> {
-  late PageController _pageController;
+  PageController? _pageControllerOrNull;
+  PageController get _pageController => _pageControllerOrNull!;
   final _pageViewKey = GlobalKey<AutoPageViewState>();
 
   @override
@@ -536,9 +536,21 @@ class _AutoTabsRouterPageViewState extends AutoTabsRouterState<_AutoTabsRouterPa
   }
 
   void _updatePageController() {
-    _pageController = PageController(
+    final previous = _pageControllerOrNull;
+    _pageControllerOrNull = PageController(
       initialPage: _controller!.activeIndex,
     );
+    if (previous != null) {
+      // the previous controller is still attached to the outgoing
+      // page view until the next frame is built.
+      WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
+    }
+  }
+
+  @override
+  void dispose() {
+    _pageControllerOrNull?.dispose();
+    super.dispose();
   }
 
   @override
