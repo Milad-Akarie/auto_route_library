@@ -12,6 +12,22 @@ abstract class RootStackRouter extends StackRouter {
     _navigationHistory = NavigationHistory.create(this);
   }
 
+  @override
+  void dispose() {
+    if (_isDisposed) {
+      return;
+    }
+    _isDisposed = true;
+
+    // Disposes the delegate, its route information provider and the
+    // navigation history this router owns. The delegate calls back into
+    // `dispose`, which is why `_isDisposed` is checked above.
+    _lazyRootDelegate?.dispose();
+    _lazyInformationProvider?.dispose();
+    _navigationHistory.dispose();
+    super.dispose();
+  }
+
   final _rootBackButtonDispatcher = RootBackButtonDispatcher();
 
   /// Returns a [RouterConfig] instead to be passed
@@ -105,6 +121,14 @@ abstract class RootStackRouter extends StackRouter {
     Listenable? reevaluateListenable,
     Clip clipBehavior = Clip.hardEdge,
   }) {
+    final existing = _lazyRootDelegate;
+    if (existing != null) {
+      // `config` is usually called from `build`, so a new listenable may be
+      // passed on every rebuild. Attach it to the cached delegate and dispose
+      // the one it replaces, otherwise the old stream subscriptions leak.
+      existing.updateReevaluateListenable(reevaluateListenable);
+      return existing;
+    }
     return _lazyRootDelegate ??= AutoRouterDelegate(
       this,
       navRestorationScopeId: navRestorationScopeId,

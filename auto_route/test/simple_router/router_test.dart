@@ -18,6 +18,7 @@ void main() {
   setUp(() {
     router = SimpleRouter()..ignorePopCompleters = true;
   });
+  tearDown(() => router.dispose());
 
   void expectHierarchy(List<HierarchySegment> list) {
     expect(router.currentHierarchy(), list);

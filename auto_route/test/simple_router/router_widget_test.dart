@@ -9,6 +9,7 @@ void main() {
   setUp(() {
     router = SimpleRouter();
   });
+  tearDown(() => router.dispose());
 
   testWidgets('Initial route should be ${FirstRoute.name}', (WidgetTester tester) async {
     await pumpRouterApp(tester, router);

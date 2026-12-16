@@ -12,6 +12,7 @@ void main() {
   runGeneralTests('PageView', useDefaultRoutes: true);
   late NestedTabsRouter router;
   setUp(() => router = NestedTabsRouter());
+  tearDown(() => router.dispose());
 
   Future<void> pumpRouter(WidgetTester tester) => pumpRouterConfigApp(
         tester,

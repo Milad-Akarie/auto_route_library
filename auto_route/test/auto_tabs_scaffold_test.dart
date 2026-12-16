@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 
 import 'main_router.dart';
 import 'router_test_utils.dart';
@@ -11,6 +12,7 @@ void main() {
   setUp(() {
     router = TabsScaffoldRouter();
   });
+  tearDown(() => router.dispose());
 
   testWidgets(
     'AutoTabsScaffold should show first tab by default',
@@ -67,6 +69,7 @@ void main() {
           AutoRoute(page: SecondRoute.page),
         ]),
       ]);
+      addTearDown(router.dispose);
       await pumpRouterApp(tester, router);
       final tabsRouter = router.innerRouterOf(TabsScaffoldDefaultRoute.name);
       expect(tabsRouter, isA<TabsRouter>());
@@ -86,9 +89,13 @@ void main() {
           AutoRoute(page: TabPageWithRequiredArgument.page),
         ]),
       ]);
+      addTearDown(router.dispose);
       await pumpRouterApp(tester, router);
       expect(tester.takeException(), isA<FlutterError>());
     },
+    // The error is thrown while the tabs router is mounting, so the framework
+    // never unmounts (and disposes) the half-built element and its state.
+    experimentalLeakTesting: LeakTesting.settings.withIgnoredAll(),
   );
 }
 

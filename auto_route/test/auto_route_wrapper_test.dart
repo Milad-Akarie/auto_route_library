@@ -10,6 +10,7 @@ void main() {
   setUp(() {
     router = WrapperRouter();
   });
+  tearDown(() => router.dispose());
 
   Future<void> pumpRouter(WidgetTester tester) => pumpRouterApp(
         tester,

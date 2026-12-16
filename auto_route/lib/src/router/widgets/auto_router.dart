@@ -285,6 +285,7 @@ class _DeclarativeAutoRouterState extends State<_DeclarativeAutoRouter> {
   void dispose() {
     super.dispose();
     if (_controller != null) {
+      _heroController.dispose();
       _controller!.dispose();
       _parentController.removeChildController(_controller!);
       _controller = null;

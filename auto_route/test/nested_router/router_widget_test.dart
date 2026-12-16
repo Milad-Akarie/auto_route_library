@@ -12,6 +12,7 @@ void main() {
   setUp(() {
     router = NestedRouter();
   });
+  tearDown(() => router.dispose());
 
   testWidgets('Pushing ${SecondHostRoute.name} with no children should present [$SecondNested1Route]',
       (WidgetTester tester) async {

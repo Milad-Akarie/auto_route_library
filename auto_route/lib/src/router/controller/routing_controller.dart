@@ -1012,9 +1012,13 @@ abstract class StackRouter extends RoutingController {
 
   @override
   void dispose() {
-    super.dispose();
+    _isDisposed = true;
+    activeGuardObserver.dispose();
     pagelessRoutesObserver.dispose();
+    super.dispose();
   }
+
+  bool _isDisposed = false;
 
   /// Whether a reevaluation is in progress
   bool _isReevaluating = false;
@@ -1704,6 +1708,13 @@ abstract class StackRouter extends RoutingController {
     List<RouteMatch> pendingRoutes = const [],
     bool isReevaluating = false,
   }) async {
+    if (_isDisposed) {
+      return ResolverResult(
+        continueNavigation: false,
+        reevaluateNext: false,
+        route: route,
+      );
+    }
     RouteMatch routeToCheck = route;
     final guards = <AutoRouteGuard>[
       ...root.guards,
@@ -1737,6 +1748,13 @@ abstract class StackRouter extends RoutingController {
       final guardEntry = GuardEntry(guard, resolver);
       activeGuardObserver._add(guardEntry);
       final result = await resolver.checkGuard(guard, this);
+      if (_isDisposed) {
+        return ResolverResult(
+          continueNavigation: false,
+          reevaluateNext: false,
+          route: result.route,
+        );
+      }
       routeToCheck = result.route;
       if (!result.reevaluateNext) {
         reevaluateNext = false;

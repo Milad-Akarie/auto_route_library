@@ -51,7 +51,8 @@ class AutoRouterDelegate extends RouterDelegate<UrlState> with ChangeNotifier {
   final bool rebuildStackOnDeepLink;
 
   /// A listenable that triggers a re-evaluation of the guards
-  final Listenable? reevaluateListenable;
+  Listenable? get reevaluateListenable => _reevaluateListenable;
+  Listenable? _reevaluateListenable;
 
   /// The clip behavior of the navigator
   final Clip clipBehavior;
@@ -90,13 +91,33 @@ class AutoRouterDelegate extends RouterDelegate<UrlState> with ChangeNotifier {
     this.navigatorObservers = defaultNavigatorObserversBuilder,
     this.deepLinkBuilder,
     this.rebuildStackOnDeepLink = false,
-    this.reevaluateListenable,
+    Listenable? reevaluateListenable,
     this.clipBehavior = Clip.hardEdge,
     this.routeTraversalEdgeBehavior,
   }) {
     _navigatorObservers = navigatorObservers();
+    _reevaluateListenable = reevaluateListenable;
     controller.navigationHistory.addListener(_handleRebuild);
-    reevaluateListenable?.addListener(controller.reevaluateGuards);
+    _reevaluateListenable?.addListener(controller.reevaluateGuards);
+  }
+
+  /// Replaces the listenable that triggers guard re-evaluation.
+  ///
+  /// The delegate owns a [ReevaluateListenable] created for it, so it disposes
+  /// the previous one to avoid leaking its stream subscription. Other
+  /// `Listenable`s are owned by the caller and only get detached.
+  void updateReevaluateListenable(Listenable? listenable) {
+    if (identical(listenable, _reevaluateListenable)) {
+      return;
+    }
+
+    final previous = _reevaluateListenable;
+    previous?.removeListener(controller.reevaluateGuards);
+    if (previous is ReevaluateListenable) {
+      previous.dispose();
+    }
+    _reevaluateListenable = listenable;
+    _reevaluateListenable?.addListener(controller.reevaluateGuards);
   }
 
   /// Helper to access current urlState
@@ -198,11 +219,22 @@ class AutoRouterDelegate extends RouterDelegate<UrlState> with ChangeNotifier {
     notifyListeners();
   }
 
+  bool _isDisposed = false;
+
   @override
   void dispose() {
+    if (_isDisposed) {
+      return;
+    }
+    _isDisposed = true;
+
+    controller.navigationHistory.removeListener(_handleRebuild);
+    final listenable = _reevaluateListenable;
+    listenable?.removeListener(controller.reevaluateGuards);
+    if (listenable is ReevaluateListenable) {
+      listenable.dispose();
+    }
     super.dispose();
-    removeListener(_handleRebuild);
-    reevaluateListenable?.removeListener(controller.reevaluateGuards);
     controller.dispose();
   }
 

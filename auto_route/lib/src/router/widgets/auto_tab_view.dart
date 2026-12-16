@@ -117,6 +117,7 @@ class AutoTabViewState extends State<AutoTabView> {
       _controller.animation!.removeListener(_handleTabControllerAnimationTick);
     }
     _router.removeListener(_onRouterUpdated);
+    _pageController.dispose();
     super.dispose();
   }
 

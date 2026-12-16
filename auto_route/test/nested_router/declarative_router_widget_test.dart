@@ -11,9 +11,11 @@ void main() {
   setUp(() {
     router = NestedRouter();
   });
+  tearDown(() => router.dispose());
 
   testWidgets('Simple Declarative routing test', (WidgetTester tester) async {
     final pageNotifier = ValueNotifier(1);
+    addTearDown(pageNotifier.dispose);
     await pumpRouterConfigApp(
       tester,
       router.config(
