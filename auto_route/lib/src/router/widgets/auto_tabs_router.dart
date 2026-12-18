@@ -93,8 +93,10 @@ abstract class AutoTabsRouter extends StatefulWidget {
     NavigatorObserversBuilder navigatorObservers,
   }) = _AutoTabsRouterIndexedStack;
 
-  /// Builds an [AutoTabsRouter] to uses
-  /// a [PageView] to render pages
+  /// Builds an [AutoTabsRouter] that renders pages with a [PageView].
+  ///
+  /// Set [allowImplicitScrolling] to true to let accessibility actions scroll
+  /// to adjacent pages. Defaults to false, as in [PageView].
   const factory AutoTabsRouter.pageView({
     Key? key,
     List<PageRouteInfo>? routes,
@@ -108,10 +110,13 @@ abstract class AutoTabsRouter extends StatefulWidget {
     NavigatorObserversBuilder navigatorObservers,
     ScrollPhysics? physics,
     DragStartBehavior dragStartBehavior,
+    bool allowImplicitScrolling,
   }) = _AutoTabsRouterPageView;
 
-  /// Builds an [AutoTabsRouter] to uses
-  /// a [TabView] to render pages
+  /// Builds an [AutoTabsRouter] that renders pages with an [AutoTabView].
+  ///
+  /// Set [allowImplicitScrolling] to true to let accessibility actions scroll
+  /// to adjacent pages. Defaults to false, as in [PageView].
   const factory AutoTabsRouter.tabBar({
     Key? key,
     List<PageRouteInfo>? routes,
@@ -125,6 +130,7 @@ abstract class AutoTabsRouter extends StatefulWidget {
     NavigatorObserversBuilder navigatorObservers,
     ScrollPhysics? physics,
     DragStartBehavior dragStartBehavior,
+    bool allowImplicitScrolling,
   }) = _AutoTabsRouterTabBar;
 
   /// Builds an [AutoTabsRouter] with a custom builder
@@ -501,6 +507,7 @@ class _AutoTabsRouterPageView extends AutoTabsRouter {
   final Axis scrollDirection;
   final ScrollPhysics? physics;
   final DragStartBehavior dragStartBehavior;
+  final bool allowImplicitScrolling;
 
   const _AutoTabsRouterPageView({
     super.key,
@@ -513,6 +520,7 @@ class _AutoTabsRouterPageView extends AutoTabsRouter {
     this.curve = Curves.easeInOut,
     this.physics,
     this.dragStartBehavior = DragStartBehavior.start,
+    this.allowImplicitScrolling = false,
     super.inheritNavigatorObservers,
     super.navigatorObservers,
   })  : _pageViewModeBuilder = builder,
@@ -596,6 +604,7 @@ class _AutoTabsRouterPageViewState extends AutoTabsRouterState<_AutoTabsRouterPa
                   scrollDirection: widget.scrollDirection,
                   physics: widget.physics,
                   dragStartBehavior: widget.dragStartBehavior,
+                  allowImplicitScrolling: widget.allowImplicitScrolling,
                   controller: _pageController,
                   router: _controller!,
                 ),
@@ -624,6 +633,7 @@ class _AutoTabsRouterTabBar extends AutoTabsRouter {
   final Curve curve;
   final ScrollPhysics? physics;
   final DragStartBehavior dragStartBehavior;
+  final bool allowImplicitScrolling;
   final Axis scrollDirection;
 
   const _AutoTabsRouterTabBar({
@@ -639,6 +649,7 @@ class _AutoTabsRouterTabBar extends AutoTabsRouter {
     super.navigatorObservers,
     this.physics,
     this.dragStartBehavior = DragStartBehavior.start,
+    this.allowImplicitScrolling = false,
   })  : duration = duration ?? (animatePageTransition ? null : Duration.zero),
         super._();
 
@@ -742,6 +753,7 @@ class _AutoTabsRouterTabBarState extends AutoTabsRouterState<_AutoTabsRouterTabB
                   scrollDirection: widget.scrollDirection,
                   physics: widget.physics,
                   dragStartBehavior: widget.dragStartBehavior,
+                  allowImplicitScrolling: widget.allowImplicitScrolling,
                   controller: _tabController,
                   router: _controller!,
                 ),

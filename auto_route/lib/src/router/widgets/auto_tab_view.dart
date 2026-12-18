@@ -22,6 +22,7 @@ class AutoTabView extends StatefulWidget {
     required this.router,
     this.scrollDirection = Axis.horizontal,
     this.dragStartBehavior = DragStartBehavior.start,
+    this.allowImplicitScrolling = false,
   });
 
   /// The scroll direction of the [PageView]
@@ -49,6 +50,9 @@ class AutoTabView extends StatefulWidget {
 
   /// {@macro flutter.widgets.scrollable.dragStartBehavior}
   final DragStartBehavior dragStartBehavior;
+
+  /// Whether accessibility actions may implicitly scroll to adjacent pages.
+  final bool allowImplicitScrolling;
 
   @override
   State<AutoTabView> createState() => AutoTabViewState();
@@ -262,7 +266,8 @@ class AutoTabViewState extends State<AutoTabView> {
     return NotificationListener<ScrollNotification>(
       onNotification: _handleScrollNotification,
       child: EagerPageView(
-        cacheExtent: _children.length,
+        cacheExtent: widget.allowImplicitScrolling ? 1 : 0,
+        allowImplicitScrolling: widget.allowImplicitScrolling,
         scrollDirection: widget.scrollDirection,
         dragStartBehavior: widget.dragStartBehavior,
         controller: _pageController,
