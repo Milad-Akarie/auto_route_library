@@ -16,6 +16,7 @@ class AutoPageView extends StatefulWidget {
     this.physics,
     required this.router,
     this.dragStartBehavior = DragStartBehavior.start,
+    this.allowImplicitScrolling = false,
     this.scrollDirection = Axis.horizontal,
   });
 
@@ -50,6 +51,9 @@ class AutoPageView extends StatefulWidget {
 
   /// {@macro flutter.widgets.scrollable.dragStartBehavior}
   final DragStartBehavior dragStartBehavior;
+
+  /// Whether accessibility actions may implicitly scroll to adjacent pages.
+  final bool allowImplicitScrolling;
 
   @override
   State<AutoPageView> createState() => AutoPageViewState();
@@ -215,7 +219,8 @@ class AutoPageViewState extends State<AutoPageView> {
       child: EagerPageView(
         scrollDirection: widget.scrollDirection,
         dragStartBehavior: widget.dragStartBehavior,
-        cacheExtent: _children.length,
+        cacheExtent: widget.allowImplicitScrolling ? 1 : 0,
+        allowImplicitScrolling: widget.allowImplicitScrolling,
         controller: _controller,
         physics: widget.physics == null
             ? const PageScrollPhysics().applyTo(const ClampingScrollPhysics())

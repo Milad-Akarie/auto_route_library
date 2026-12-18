@@ -35,7 +35,6 @@ import 'package:flutter/rendering.dart';
 /// This is a copy of the [PageView] widget from Flutter, with the following
 /// changes:
 /// - it allows for custom cacheExtent to be set
-/// - it does not allow for setting allowImplicitScrolling because it is always
 /// - it requires a [PageController] to be passed in
 
 class _ForceImplicitScrollPhysics extends ScrollPhysics {
@@ -120,6 +119,7 @@ class EagerPageView extends StatefulWidget {
     required this.cacheExtent,
     this.pageSnapping = true,
     this.onPageChanged,
+    this.allowImplicitScrolling = false,
     List<Widget> children = const <Widget>[],
     this.dragStartBehavior = DragStartBehavior.start,
     this.restorationId,
@@ -201,6 +201,9 @@ class EagerPageView extends StatefulWidget {
   /// The number of pages that should be eagerly rendered by the [EagerPageView]
   final int cacheExtent;
 
+  /// Whether accessibility actions may implicitly scroll to adjacent pages.
+  final bool allowImplicitScrolling;
+
   /// {@macro flutter.widgets.shadow.scrollBehavior}
   ///
   /// [ScrollBehavior]s also provide [ScrollPhysics]. If an explicit
@@ -251,8 +254,8 @@ class _EagerPageViewState extends State<EagerPageView> {
   @override
   Widget build(BuildContext context) {
     final AxisDirection axisDirection = _getDirection(context);
-    final ScrollPhysics physics = const _ForceImplicitScrollPhysics(
-      allowImplicitScrolling: false,
+    final ScrollPhysics physics = _ForceImplicitScrollPhysics(
+      allowImplicitScrolling: widget.allowImplicitScrolling,
     ).applyTo(
       widget.pageSnapping
           ? _kPagePhysics.applyTo(widget.physics ?? widget.scrollBehavior?.getScrollPhysics(context))
