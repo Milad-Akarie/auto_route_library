@@ -38,16 +38,19 @@ class LeanRouteConfigResolver {
       'Route pages must have an unnamed constructor',
     );
     var hasConstConstructor = false;
-    var params = constructor!.parameters;
+    // An optional `Key? key` (e.g. `super.key`) is managed by the
+    // framework/route, not a navigation argument, so it is never
+    // exposed on the generated route. A required key is kept.
+    var params = constructor!.parameters
+        .where((p) => !(p.isNamed && !p.isRequired && p.name == 'key' && p.type.name == 'Key'))
+        .toList();
     var parameters = <ParamConfig>[];
-    if (params.isNotEmpty) {
-      if (constructor.isConst && params.length == 1 && params.first.type.name == 'Key') {
-        hasConstConstructor = true;
-      } else {
-        final paramResolver = LeanRouteParameterResolver(_resolver, _typeResolver);
-        for (ParameterElement p in constructor.parameters) {
-          parameters.add(paramResolver.resolve(p));
-        }
+    if (params.isEmpty) {
+      hasConstConstructor = constructor.isConst;
+    } else {
+      final paramResolver = LeanRouteParameterResolver(_resolver, _typeResolver);
+      for (ParameterElement p in params) {
+        parameters.add(paramResolver.resolve(p));
       }
     }
 
