@@ -22,14 +22,12 @@ import 'package:material_ui/material_ui.dart' as _i7;
 /// [_i1.MainWebPage]
 class MainWebRoute extends _i4.PageRouteInfo<MainWebRouteArgs> {
   MainWebRoute({
-    _i5.Key? key,
     _i5.VoidCallback? navigate,
     _i5.VoidCallback? showUserPosts,
     List<_i4.PageRouteInfo>? children,
   }) : super(
          MainWebRoute.name,
          args: MainWebRouteArgs(
-           key: key,
            navigate: navigate,
            showUserPosts: showUserPosts,
          ),
@@ -45,7 +43,6 @@ class MainWebRoute extends _i4.PageRouteInfo<MainWebRouteArgs> {
         orElse: () => const MainWebRouteArgs(),
       );
       return _i1.MainWebPage(
-        key: args.key,
         navigate: args.navigate,
         showUserPosts: args.showUserPosts,
       );
@@ -54,9 +51,7 @@ class MainWebRoute extends _i4.PageRouteInfo<MainWebRouteArgs> {
 }
 
 class MainWebRouteArgs {
-  const MainWebRouteArgs({this.key, this.navigate, this.showUserPosts});
-
-  final _i5.Key? key;
+  const MainWebRouteArgs({this.navigate, this.showUserPosts});
 
   final _i5.VoidCallback? navigate;
 
@@ -64,20 +59,18 @@ class MainWebRouteArgs {
 
   @override
   String toString() {
-    return 'MainWebRouteArgs{key: $key, navigate: $navigate, showUserPosts: $showUserPosts}';
+    return 'MainWebRouteArgs{navigate: $navigate, showUserPosts: $showUserPosts}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! MainWebRouteArgs) return false;
-    return key == other.key &&
-        navigate == other.navigate &&
-        showUserPosts == other.showUserPosts;
+    return navigate == other.navigate && showUserPosts == other.showUserPosts;
   }
 
   @override
-  int get hashCode => key.hashCode ^ navigate.hashCode ^ showUserPosts.hashCode;
+  int get hashCode => navigate.hashCode ^ showUserPosts.hashCode;
 }
 
 /// generated route for
@@ -100,12 +93,11 @@ class NotFoundRoute extends _i4.PageRouteInfo<void> {
 /// [_i1.UserAllPostsPage]
 class UserAllPostsRoute extends _i4.PageRouteInfo<UserAllPostsRouteArgs> {
   UserAllPostsRoute({
-    _i5.Key? key,
     _i5.VoidCallback? navigate,
     List<_i4.PageRouteInfo>? children,
   }) : super(
          UserAllPostsRoute.name,
-         args: UserAllPostsRouteArgs(key: key, navigate: navigate),
+         args: UserAllPostsRouteArgs(navigate: navigate),
          initialChildren: children,
        );
 
@@ -117,32 +109,30 @@ class UserAllPostsRoute extends _i4.PageRouteInfo<UserAllPostsRouteArgs> {
       final args = data.argsAs<UserAllPostsRouteArgs>(
         orElse: () => const UserAllPostsRouteArgs(),
       );
-      return _i1.UserAllPostsPage(key: args.key, navigate: args.navigate);
+      return _i1.UserAllPostsPage(navigate: args.navigate);
     },
   );
 }
 
 class UserAllPostsRouteArgs {
-  const UserAllPostsRouteArgs({this.key, this.navigate});
-
-  final _i5.Key? key;
+  const UserAllPostsRouteArgs({this.navigate});
 
   final _i5.VoidCallback? navigate;
 
   @override
   String toString() {
-    return 'UserAllPostsRouteArgs{key: $key, navigate: $navigate}';
+    return 'UserAllPostsRouteArgs{navigate: $navigate}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! UserAllPostsRouteArgs) return false;
-    return key == other.key && navigate == other.navigate;
+    return navigate == other.navigate;
   }
 
   @override
-  int get hashCode => key.hashCode ^ navigate.hashCode;
+  int get hashCode => navigate.hashCode;
 }
 
 /// generated route for
@@ -165,19 +155,13 @@ class UserFavoritePostsRoute extends _i4.PageRouteInfo<void> {
 /// [_i1.UserPage]
 class UserRoute extends _i4.PageRouteInfo<UserRouteArgs> {
   UserRoute({
-    _i5.Key? key,
     int id = -1,
     List<String>? query,
     String? fragment,
     List<_i4.PageRouteInfo>? children,
   }) : super(
          UserRoute.name,
-         args: UserRouteArgs(
-           key: key,
-           id: id,
-           query: query,
-           fragment: fragment,
-         ),
+         args: UserRouteArgs(id: id, query: query, fragment: fragment),
          rawPathParams: {'userID': id},
          rawQueryParams: {'query': query},
          fragment: fragment,
@@ -199,7 +183,6 @@ class UserRoute extends _i4.PageRouteInfo<UserRouteArgs> {
         ),
       );
       return _i1.UserPage(
-        key: args.key,
         id: args.id,
         query: args.query,
         fragment: args.fragment,
@@ -209,9 +192,7 @@ class UserRoute extends _i4.PageRouteInfo<UserRouteArgs> {
 }
 
 class UserRouteArgs {
-  const UserRouteArgs({this.key, this.id = -1, this.query, this.fragment});
-
-  final _i5.Key? key;
+  const UserRouteArgs({this.id = -1, this.query, this.fragment});
 
   final int id;
 
@@ -221,22 +202,20 @@ class UserRouteArgs {
 
   @override
   String toString() {
-    return 'UserRouteArgs{key: $key, id: $id, query: $query, fragment: $fragment}';
+    return 'UserRouteArgs{id: $id, query: $query, fragment: $fragment}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! UserRouteArgs) return false;
-    return key == other.key &&
-        id == other.id &&
+    return id == other.id &&
         const _i6.ListEquality<String>().equals(query, other.query) &&
         fragment == other.fragment;
   }
 
   @override
   int get hashCode =>
-      key.hashCode ^
       id.hashCode ^
       const _i6.ListEquality<String>().hash(query) ^
       fragment.hashCode;
@@ -244,13 +223,9 @@ class UserRouteArgs {
 
 /// generated route for
 /// [_i1.UserPostsPage]
-class UserPostsRoute extends _i4.PageRouteInfo<UserPostsRouteArgs> {
-  UserPostsRoute({_i5.Key? key, List<_i4.PageRouteInfo>? children})
-    : super(
-        UserPostsRoute.name,
-        args: UserPostsRouteArgs(key: key),
-        initialChildren: children,
-      );
+class UserPostsRoute extends _i4.PageRouteInfo<void> {
+  UserPostsRoute({List<_i4.PageRouteInfo>? children})
+    : super(UserPostsRoute.name, initialChildren: children);
 
   static const String name = 'UserPostsRoute';
 
@@ -258,40 +233,15 @@ class UserPostsRoute extends _i4.PageRouteInfo<UserPostsRouteArgs> {
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
-      final args = data.argsAs<UserPostsRouteArgs>(
-        orElse: () => UserPostsRouteArgs(),
-      );
-      return _i1.UserPostsPage(key: args.key, id: pathParams.getInt('userID'));
+      return _i1.UserPostsPage(id: pathParams.getInt('userID'));
     },
   );
-}
-
-class UserPostsRouteArgs {
-  const UserPostsRouteArgs({this.key});
-
-  final _i5.Key? key;
-
-  @override
-  String toString() {
-    return 'UserPostsRouteArgs{key: $key}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! UserPostsRouteArgs) return false;
-    return key == other.key;
-  }
-
-  @override
-  int get hashCode => key.hashCode;
 }
 
 /// generated route for
 /// [_i1.UserProfilePage]
 class UserProfileRoute extends _i4.PageRouteInfo<UserProfileRouteArgs> {
   UserProfileRoute({
-    _i5.Key? key,
     _i5.VoidCallback? navigate,
     int userId = -1,
     int likes = 0,
@@ -299,7 +249,6 @@ class UserProfileRoute extends _i4.PageRouteInfo<UserProfileRouteArgs> {
   }) : super(
          UserProfileRoute.name,
          args: UserProfileRouteArgs(
-           key: key,
            navigate: navigate,
            userId: userId,
            likes: likes,
@@ -323,7 +272,6 @@ class UserProfileRoute extends _i4.PageRouteInfo<UserProfileRouteArgs> {
         ),
       );
       return _i1.UserProfilePage(
-        key: args.key,
         navigate: args.navigate,
         userId: args.userId,
         likes: args.likes,
@@ -333,14 +281,7 @@ class UserProfileRoute extends _i4.PageRouteInfo<UserProfileRouteArgs> {
 }
 
 class UserProfileRouteArgs {
-  const UserProfileRouteArgs({
-    this.key,
-    this.navigate,
-    this.userId = -1,
-    this.likes = 0,
-  });
-
-  final _i5.Key? key;
+  const UserProfileRouteArgs({this.navigate, this.userId = -1, this.likes = 0});
 
   final _i5.VoidCallback? navigate;
 
@@ -350,34 +291,31 @@ class UserProfileRouteArgs {
 
   @override
   String toString() {
-    return 'UserProfileRouteArgs{key: $key, navigate: $navigate, userId: $userId, likes: $likes}';
+    return 'UserProfileRouteArgs{navigate: $navigate, userId: $userId, likes: $likes}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! UserProfileRouteArgs) return false;
-    return key == other.key &&
-        navigate == other.navigate &&
+    return navigate == other.navigate &&
         userId == other.userId &&
         likes == other.likes;
   }
 
   @override
-  int get hashCode =>
-      key.hashCode ^ navigate.hashCode ^ userId.hashCode ^ likes.hashCode;
+  int get hashCode => navigate.hashCode ^ userId.hashCode ^ likes.hashCode;
 }
 
 /// generated route for
 /// [_i2.WebLoginPage]
 class WebLoginRoute extends _i4.PageRouteInfo<WebLoginRouteArgs> {
   WebLoginRoute({
-    _i7.Key? key,
     _i7.ValueChanged<bool>? onResult,
     List<_i4.PageRouteInfo>? children,
   }) : super(
          WebLoginRoute.name,
-         args: WebLoginRouteArgs(key: key, onResult: onResult),
+         args: WebLoginRouteArgs(onResult: onResult),
          initialChildren: children,
        );
 
@@ -389,44 +327,41 @@ class WebLoginRoute extends _i4.PageRouteInfo<WebLoginRouteArgs> {
       final args = data.argsAs<WebLoginRouteArgs>(
         orElse: () => const WebLoginRouteArgs(),
       );
-      return _i2.WebLoginPage(key: args.key, onResult: args.onResult);
+      return _i2.WebLoginPage(onResult: args.onResult);
     },
   );
 }
 
 class WebLoginRouteArgs {
-  const WebLoginRouteArgs({this.key, this.onResult});
-
-  final _i7.Key? key;
+  const WebLoginRouteArgs({this.onResult});
 
   final _i7.ValueChanged<bool>? onResult;
 
   @override
   String toString() {
-    return 'WebLoginRouteArgs{key: $key, onResult: $onResult}';
+    return 'WebLoginRouteArgs{onResult: $onResult}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! WebLoginRouteArgs) return false;
-    return key == other.key && onResult == other.onResult;
+    return onResult == other.onResult;
   }
 
   @override
-  int get hashCode => key.hashCode ^ onResult.hashCode;
+  int get hashCode => onResult.hashCode;
 }
 
 /// generated route for
 /// [_i3.WebVerifyPage]
 class WebVerifyRoute extends _i4.PageRouteInfo<WebVerifyRouteArgs> {
   WebVerifyRoute({
-    _i7.Key? key,
     _i7.ValueChanged<bool>? onResult,
     List<_i4.PageRouteInfo>? children,
   }) : super(
          WebVerifyRoute.name,
-         args: WebVerifyRouteArgs(key: key, onResult: onResult),
+         args: WebVerifyRouteArgs(onResult: onResult),
          initialChildren: children,
        );
 
@@ -438,30 +373,28 @@ class WebVerifyRoute extends _i4.PageRouteInfo<WebVerifyRouteArgs> {
       final args = data.argsAs<WebVerifyRouteArgs>(
         orElse: () => const WebVerifyRouteArgs(),
       );
-      return _i3.WebVerifyPage(key: args.key, onResult: args.onResult);
+      return _i3.WebVerifyPage(onResult: args.onResult);
     },
   );
 }
 
 class WebVerifyRouteArgs {
-  const WebVerifyRouteArgs({this.key, this.onResult});
-
-  final _i7.Key? key;
+  const WebVerifyRouteArgs({this.onResult});
 
   final _i7.ValueChanged<bool>? onResult;
 
   @override
   String toString() {
-    return 'WebVerifyRouteArgs{key: $key, onResult: $onResult}';
+    return 'WebVerifyRouteArgs{onResult: $onResult}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! WebVerifyRouteArgs) return false;
-    return key == other.key && onResult == other.onResult;
+    return onResult == other.onResult;
   }
 
   @override
-  int get hashCode => key.hashCode ^ onResult.hashCode;
+  int get hashCode => onResult.hashCode;
 }

@@ -18,12 +18,11 @@ import 'package:material_ui/material_ui.dart' as _i3;
 /// [_i1.AgeInputScreen]
 class AgeInputRoute extends _i2.PageRouteInfo<AgeInputRouteArgs> {
   AgeInputRoute({
-    _i3.Key? key,
     required _i3.ValueChanged<int> onAgeSubmitted,
     List<_i2.PageRouteInfo>? children,
   }) : super(
          AgeInputRoute.name,
-         args: AgeInputRouteArgs(key: key, onAgeSubmitted: onAgeSubmitted),
+         args: AgeInputRouteArgs(onAgeSubmitted: onAgeSubmitted),
          initialChildren: children,
        );
 
@@ -33,35 +32,30 @@ class AgeInputRoute extends _i2.PageRouteInfo<AgeInputRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<AgeInputRouteArgs>();
-      return _i1.AgeInputScreen(
-        key: args.key,
-        onAgeSubmitted: args.onAgeSubmitted,
-      );
+      return _i1.AgeInputScreen(onAgeSubmitted: args.onAgeSubmitted);
     },
   );
 }
 
 class AgeInputRouteArgs {
-  const AgeInputRouteArgs({this.key, required this.onAgeSubmitted});
-
-  final _i3.Key? key;
+  const AgeInputRouteArgs({required this.onAgeSubmitted});
 
   final _i3.ValueChanged<int> onAgeSubmitted;
 
   @override
   String toString() {
-    return 'AgeInputRouteArgs{key: $key, onAgeSubmitted: $onAgeSubmitted}';
+    return 'AgeInputRouteArgs{onAgeSubmitted: $onAgeSubmitted}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! AgeInputRouteArgs) return false;
-    return key == other.key && onAgeSubmitted == other.onAgeSubmitted;
+    return onAgeSubmitted == other.onAgeSubmitted;
   }
 
   @override
-  int get hashCode => key.hashCode ^ onAgeSubmitted.hashCode;
+  int get hashCode => onAgeSubmitted.hashCode;
 }
 
 /// generated route for
@@ -84,12 +78,11 @@ class MainRoute extends _i2.PageRouteInfo<void> {
 /// [_i1.NameInputScreen]
 class NameInputRoute extends _i2.PageRouteInfo<NameInputRouteArgs> {
   NameInputRoute({
-    _i3.Key? key,
     required _i3.ValueChanged<String> onNameSubmitted,
     List<_i2.PageRouteInfo>? children,
   }) : super(
          NameInputRoute.name,
-         args: NameInputRouteArgs(key: key, onNameSubmitted: onNameSubmitted),
+         args: NameInputRouteArgs(onNameSubmitted: onNameSubmitted),
          initialChildren: children,
        );
 
@@ -99,48 +92,42 @@ class NameInputRoute extends _i2.PageRouteInfo<NameInputRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<NameInputRouteArgs>();
-      return _i1.NameInputScreen(
-        key: args.key,
-        onNameSubmitted: args.onNameSubmitted,
-      );
+      return _i1.NameInputScreen(onNameSubmitted: args.onNameSubmitted);
     },
   );
 }
 
 class NameInputRouteArgs {
-  const NameInputRouteArgs({this.key, required this.onNameSubmitted});
-
-  final _i3.Key? key;
+  const NameInputRouteArgs({required this.onNameSubmitted});
 
   final _i3.ValueChanged<String> onNameSubmitted;
 
   @override
   String toString() {
-    return 'NameInputRouteArgs{key: $key, onNameSubmitted: $onNameSubmitted}';
+    return 'NameInputRouteArgs{onNameSubmitted: $onNameSubmitted}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! NameInputRouteArgs) return false;
-    return key == other.key && onNameSubmitted == other.onNameSubmitted;
+    return onNameSubmitted == other.onNameSubmitted;
   }
 
   @override
-  int get hashCode => key.hashCode ^ onNameSubmitted.hashCode;
+  int get hashCode => onNameSubmitted.hashCode;
 }
 
 /// generated route for
 /// [_i1.ResultScreen]
 class ResultRoute extends _i2.PageRouteInfo<ResultRouteArgs> {
   ResultRoute({
-    _i3.Key? key,
     required _i1.Profile profile,
     required _i3.VoidCallback onReset,
     List<_i2.PageRouteInfo>? children,
   }) : super(
          ResultRoute.name,
-         args: ResultRouteArgs(key: key, profile: profile, onReset: onReset),
+         args: ResultRouteArgs(profile: profile, onReset: onReset),
          initialChildren: children,
        );
 
@@ -150,23 +137,13 @@ class ResultRoute extends _i2.PageRouteInfo<ResultRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<ResultRouteArgs>();
-      return _i1.ResultScreen(
-        key: args.key,
-        profile: args.profile,
-        onReset: args.onReset,
-      );
+      return _i1.ResultScreen(profile: args.profile, onReset: args.onReset);
     },
   );
 }
 
 class ResultRouteArgs {
-  const ResultRouteArgs({
-    this.key,
-    required this.profile,
-    required this.onReset,
-  });
-
-  final _i3.Key? key;
+  const ResultRouteArgs({required this.profile, required this.onReset});
 
   final _i1.Profile profile;
 
@@ -174,18 +151,16 @@ class ResultRouteArgs {
 
   @override
   String toString() {
-    return 'ResultRouteArgs{key: $key, profile: $profile, onReset: $onReset}';
+    return 'ResultRouteArgs{profile: $profile, onReset: $onReset}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ResultRouteArgs) return false;
-    return key == other.key &&
-        profile == other.profile &&
-        onReset == other.onReset;
+    return profile == other.profile && onReset == other.onReset;
   }
 
   @override
-  int get hashCode => key.hashCode ^ profile.hashCode ^ onReset.hashCode;
+  int get hashCode => profile.hashCode ^ onReset.hashCode;
 }

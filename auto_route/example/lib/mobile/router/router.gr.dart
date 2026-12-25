@@ -18,21 +18,17 @@ import 'package:example/mobile/screens/login_page.dart' as _i4;
 import 'package:example/mobile/screens/profile/my_books_page.dart' as _i5;
 import 'package:example/mobile/screens/profile/profile_page.dart' as _i6;
 import 'package:example/mobile/screens/settings_page.dart' as _i7;
-import 'package:material_ui/material_ui.dart' as _i9;
 
 /// generated route for
 /// [_i1.BookDetailsPage]
 class BookDetailsRoute extends _i8.PageRouteInfo<BookDetailsRouteArgs> {
-  BookDetailsRoute({
-    _i9.Key? key,
-    int id = -1,
-    List<_i8.PageRouteInfo>? children,
-  }) : super(
-         BookDetailsRoute.name,
-         args: BookDetailsRouteArgs(key: key, id: id),
-         rawPathParams: {'id': id},
-         initialChildren: children,
-       );
+  BookDetailsRoute({int id = -1, List<_i8.PageRouteInfo>? children})
+    : super(
+        BookDetailsRoute.name,
+        args: BookDetailsRouteArgs(id: id),
+        rawPathParams: {'id': id},
+        initialChildren: children,
+      );
 
   static const String name = 'BookDetailsRoute';
 
@@ -43,32 +39,30 @@ class BookDetailsRoute extends _i8.PageRouteInfo<BookDetailsRouteArgs> {
       final args = data.argsAs<BookDetailsRouteArgs>(
         orElse: () => BookDetailsRouteArgs(id: pathParams.getInt('id', -1)),
       );
-      return _i1.BookDetailsPage(key: args.key, id: args.id);
+      return _i1.BookDetailsPage(id: args.id);
     },
   );
 }
 
 class BookDetailsRouteArgs {
-  const BookDetailsRouteArgs({this.key, this.id = -1});
-
-  final _i9.Key? key;
+  const BookDetailsRouteArgs({this.id = -1});
 
   final int id;
 
   @override
   String toString() {
-    return 'BookDetailsRouteArgs{key: $key, id: $id}';
+    return 'BookDetailsRouteArgs{id: $id}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! BookDetailsRouteArgs) return false;
-    return key == other.key && id == other.id;
+    return id == other.id;
   }
 
   @override
-  int get hashCode => key.hashCode ^ id.hashCode;
+  int get hashCode => id.hashCode;
 }
 
 /// generated route for
@@ -106,15 +100,12 @@ class HomeRoute extends _i8.PageRouteInfo<void> {
 /// generated route for
 /// [_i4.LoginPage]
 class LoginRoute extends _i8.PageRouteInfo<LoginRouteArgs> {
-  LoginRoute({
-    _i9.Key? key,
-    bool showBackButton = true,
-    List<_i8.PageRouteInfo>? children,
-  }) : super(
-         LoginRoute.name,
-         args: LoginRouteArgs(key: key, showBackButton: showBackButton),
-         initialChildren: children,
-       );
+  LoginRoute({bool showBackButton = true, List<_i8.PageRouteInfo>? children})
+    : super(
+        LoginRoute.name,
+        args: LoginRouteArgs(showBackButton: showBackButton),
+        initialChildren: children,
+      );
 
   static const String name = 'LoginRoute';
 
@@ -124,47 +115,42 @@ class LoginRoute extends _i8.PageRouteInfo<LoginRouteArgs> {
       final args = data.argsAs<LoginRouteArgs>(
         orElse: () => const LoginRouteArgs(),
       );
-      return _i4.LoginPage(key: args.key, showBackButton: args.showBackButton);
+      return _i4.LoginPage(showBackButton: args.showBackButton);
     },
   );
 }
 
 class LoginRouteArgs {
-  const LoginRouteArgs({this.key, this.showBackButton = true});
-
-  final _i9.Key? key;
+  const LoginRouteArgs({this.showBackButton = true});
 
   final bool showBackButton;
 
   @override
   String toString() {
-    return 'LoginRouteArgs{key: $key, showBackButton: $showBackButton}';
+    return 'LoginRouteArgs{showBackButton: $showBackButton}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! LoginRouteArgs) return false;
-    return key == other.key && showBackButton == other.showBackButton;
+    return showBackButton == other.showBackButton;
   }
 
   @override
-  int get hashCode => key.hashCode ^ showBackButton.hashCode;
+  int get hashCode => showBackButton.hashCode;
 }
 
 /// generated route for
 /// [_i5.MyBooksPage]
 class MyBooksRoute extends _i8.PageRouteInfo<MyBooksRouteArgs> {
-  MyBooksRoute({
-    _i9.Key? key,
-    String? filter = 'none2',
-    List<_i8.PageRouteInfo>? children,
-  }) : super(
-         MyBooksRoute.name,
-         args: MyBooksRouteArgs(key: key, filter: filter),
-         rawQueryParams: {'filter': filter},
-         initialChildren: children,
-       );
+  MyBooksRoute({String? filter = 'none2', List<_i8.PageRouteInfo>? children})
+    : super(
+        MyBooksRoute.name,
+        args: MyBooksRouteArgs(filter: filter),
+        rawQueryParams: {'filter': filter},
+        initialChildren: children,
+      );
 
   static const String name = 'MyBooksRoute';
 
@@ -176,32 +162,30 @@ class MyBooksRoute extends _i8.PageRouteInfo<MyBooksRouteArgs> {
         orElse: () =>
             MyBooksRouteArgs(filter: queryParams.optString('filter', 'none2')),
       );
-      return _i5.MyBooksPage(key: args.key, filter: args.filter);
+      return _i5.MyBooksPage(filter: args.filter);
     },
   );
 }
 
 class MyBooksRouteArgs {
-  const MyBooksRouteArgs({this.key, this.filter = 'none2'});
-
-  final _i9.Key? key;
+  const MyBooksRouteArgs({this.filter = 'none2'});
 
   final String? filter;
 
   @override
   String toString() {
-    return 'MyBooksRouteArgs{key: $key, filter: $filter}';
+    return 'MyBooksRouteArgs{filter: $filter}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! MyBooksRouteArgs) return false;
-    return key == other.key && filter == other.filter;
+    return filter == other.filter;
   }
 
   @override
-  int get hashCode => key.hashCode ^ filter.hashCode;
+  int get hashCode => filter.hashCode;
 }
 
 /// generated route for
@@ -224,13 +208,12 @@ class ProfileRoute extends _i8.PageRouteInfo<void> {
 /// [_i7.SettingsPage]
 class SettingsTab extends _i8.PageRouteInfo<SettingsTabArgs> {
   SettingsTab({
-    _i9.Key? key,
     String tab = 'none',
     String query = 'none',
     List<_i8.PageRouteInfo>? children,
   }) : super(
          SettingsTab.name,
-         args: SettingsTabArgs(key: key, tab: tab, query: query),
+         args: SettingsTabArgs(tab: tab, query: query),
          rawPathParams: {'tab': tab},
          rawQueryParams: {'query': query},
          initialChildren: children,
@@ -249,15 +232,13 @@ class SettingsTab extends _i8.PageRouteInfo<SettingsTabArgs> {
           query: queryParams.getString('query', 'none'),
         ),
       );
-      return _i7.SettingsPage(key: args.key, tab: args.tab, query: args.query);
+      return _i7.SettingsPage(tab: args.tab, query: args.query);
     },
   );
 }
 
 class SettingsTabArgs {
-  const SettingsTabArgs({this.key, this.tab = 'none', this.query = 'none'});
-
-  final _i9.Key? key;
+  const SettingsTabArgs({this.tab = 'none', this.query = 'none'});
 
   final String tab;
 
@@ -265,18 +246,18 @@ class SettingsTabArgs {
 
   @override
   String toString() {
-    return 'SettingsTabArgs{key: $key, tab: $tab, query: $query}';
+    return 'SettingsTabArgs{tab: $tab, query: $query}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! SettingsTabArgs) return false;
-    return key == other.key && tab == other.tab && query == other.query;
+    return tab == other.tab && query == other.query;
   }
 
   @override
-  int get hashCode => key.hashCode ^ tab.hashCode ^ query.hashCode;
+  int get hashCode => tab.hashCode ^ query.hashCode;
 }
 
 /// generated route for
