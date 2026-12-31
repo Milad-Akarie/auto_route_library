@@ -199,4 +199,50 @@ void main() {
     expect(resolver.isReevaluating, true);
     expectTopPage(router, SecondRoute.name);
   });
+
+  testWidgets('nextOrBack(false) should go back to a guarded route that was replaced', (WidgetTester tester) async {
+    late NavigationResolver firstResolver;
+    late NavigationResolver thirdResolver;
+    final fourthPage = PageInfo('FourthRoute', builder: (_) => const Text('FourthRoute'));
+    final router = RootStackRouter.build(routes: [
+      AutoRoute(
+        page: FirstRoute.page,
+        initial: true,
+        guards: [
+          AutoRouteGuard.simple((resolver, router) {
+            firstResolver = resolver;
+            resolver.redirectUntil(const SecondRoute());
+          }),
+        ],
+      ),
+      AutoRoute(page: SecondRoute.page),
+      AutoRoute(
+        page: ThirdRoute.page,
+        guards: [
+          AutoRouteGuard.simple((resolver, router) {
+            thirdResolver = resolver;
+            resolver.redirectUntil(const PageRouteInfo('FourthRoute'));
+          }),
+        ],
+      ),
+      AutoRoute(page: fourthPage),
+    ]);
+    await pumpRouterApp(tester, router);
+    firstResolver.next();
+    await tester.pumpAndSettle();
+    expectTopPage(router, FirstRoute.name);
+    expect(router.navigationHistory.isUrlStateMarkedForReplace, isFalse);
+
+    router.replace(const ThirdRoute());
+    await tester.pumpAndSettle();
+    expectTopPage(router, 'FourthRoute');
+
+    thirdResolver.nextOrBack(false);
+    await tester.pumpAndSettle();
+    // going back visits FirstRoute again, so its guard gets a new resolver
+    expect(firstResolver.isResolved, isFalse);
+    firstResolver.next();
+    await tester.pumpAndSettle();
+    expectTopPage(router, FirstRoute.name);
+  });
 }
