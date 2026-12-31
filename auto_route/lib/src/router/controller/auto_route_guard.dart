@@ -281,6 +281,11 @@ class NavigationResolver {
         if (routeData != null) {
           scope.markUrlStateForReplace();
           scope._removeRoute(match);
+          // An empty stack adds no history entry, so the mark set above is lost.
+          // Set it again for the next route to replace the redirected one.
+          if (!scope.navigationHistory.urlState.hasSegments) {
+            scope.markUrlStateForReplace();
+          }
           // complete the pop completer with null result
           routeData.onPopInvoked(null);
         }
